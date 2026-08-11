@@ -1,0 +1,77 @@
+.perfumes-section-container{
+    background-color: #fff;
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-x: auto;
+
+}
+
+
+
+
+.ul-perfumes{
+    display: flex;
+    width: 97%;
+    height: auto;
+    overflow-y: hidden;
+    padding: 10px;
+    justify-content: space-between;
+    
+}
+
+.title-perfumes{
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+}
+
+.container-products-perfumes{
+    width: 300px;
+    height: auto;
+    flex-shrink: 0;
+    overflow-y: hidden;
+    padding-bottom: 40px;
+    
+}
+
+.div-img-perfumes{
+    width: 300px;
+    height: 200px;
+    overflow: hidden;
+}
+
+.product-photo-perfumes{
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    display: block;
+    object-fit: cover;
+}
+
+.container-photo-perfume{
+    width: 20%;
+    display: flex;
+    justify-content: flex-start;
+    padding: 10px;
+}
+
+.photo-author-perfume{
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+}
+
+.button-interesting-perfume{
+    font-size: 1rem;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    border:none;
+    color: #fff;
+    font-family: Helvetica;
+    background-color: #C9852E;
+}

@@ -1,0 +1,196 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.container-all{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+}
+
+.container-filters{
+    width: 20%;
+    height: 500px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.title-filters{
+   font-family: cursive;
+}
+
+.filter-price{
+    width: 140px;
+    height: 30px;
+    font-size: 20px;
+    padding-left: 10px;
+}
+
+.button-filter-price{
+    padding: 10px;
+    width: 140px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: none;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #16A34A;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.container-products-all{
+    width: 80%;
+    height: 100%;
+    padding: 20px;
+}
+
+.products-all-category{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    list-style: none;
+}
+
+.li-product{
+  background-color: #102A43;
+  width: 150px;
+  text-align: center;
+  padding: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 15px;
+}
+
+.li-product:nth-child(1){
+    background-color: #E91E8C;
+}
+
+.li-product:nth-child(2){
+    background-color: #2563EB;
+}
+
+.li-product:nth-child(3){
+    background-color: #9333EA;
+}
+
+.li-product:nth-child(4){
+    background-color: #16A34A;
+}
+.li-product:nth-child(5){
+    background-color: #EA580C;
+    
+}
+
+.h3-category{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    display: inline-block;
+    margin-top: 5px;
+    
+}
+.container-products{
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+.container-product{
+    width: 300px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+
+}
+.container-image-product{
+    width: 100%;
+    height: auto;
+    overflow-y: hidden;
+
+}
+.image-product{
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.information-products{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    overflow-y: hidden;
+}
+
+.div-img-author{
+    width: 20%;
+    height: 100%;
+    padding-top: 10px;
+
+}
+
+.image-author{
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.product-information{
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    height: auto;
+}
+
+.product-name{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.product-description{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.product_price{
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.button-ver{
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #102A43;
+    color: #fff;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+
+}
+
+.button-agregar{
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #E65C00;
+    color: #fff;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+
+}
+
+
+
+
+

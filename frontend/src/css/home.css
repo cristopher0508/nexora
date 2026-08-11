@@ -1,0 +1,13 @@
+.section-container{
+    width: auto;
+    height: auto;
+}
+
+.main-container{
+    width: auto;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+}
