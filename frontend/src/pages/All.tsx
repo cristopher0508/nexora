@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import Axios from 'axios';
+import { useCart, type Product } from '../context/CartContenxt';
 import { Header } from './pages_components/Header';
 import '../css/all.css'
 import { Link } from 'react-router-dom';
@@ -25,6 +26,7 @@ interface Products {
 export const All = ():React.ReactNode =>{
     const [products, setProducts] = useState<Products[]>([])
     const [allProducts, setAllProducts]= useState<Products[]>([])
+    const {cart, addToCart} = useCart()
     const [priceRange, setPriceRange] = useState({
         min: 0,
         max:0
@@ -58,6 +60,19 @@ export const All = ():React.ReactNode =>{
     const filterByPrice =():void=>{
         setProducts(allProducts.filter((product)=>
             Number(product.product_price) >= priceRange.min && Number(product.product_price) <= priceRange.max))
+    }
+
+    const agregarAlCarrito =(product:Products):void=>{
+        const ProductAdded: Product ={
+            id: product.id,
+            Product_name: product.product_name,
+            product_photo: product.product_imagemain,
+            price: Number(product.product_price),
+            quantity: 1
+        }
+        addToCart(ProductAdded)
+        console.log(cart.length)
+
     }
     return(
         <>
@@ -105,7 +120,7 @@ export const All = ():React.ReactNode =>{
                                      <h4 className='product_price'>${product.product_price}</h4>
                                      <strong className='product_stock'>Cantidad: {product.product_stock}</strong>
                                      <Link to={`/product/${product.id}`}><button className='button-ver'>Ver Producto</button></Link>
-                                     <button className='button-agregar'>Agregar al Carrito</button>
+                                     <button className='button-agregar' onClick={()=>{agregarAlCarrito(product)}}>Agregar al Carrito</button>
                                 </div>
                             </div>
                         </div>

@@ -7,11 +7,12 @@ import { CreateProduct } from './pages/CreateProduct';
 import { Home } from './pages/Home';
 import { All } from './pages/All';
 import { ShowProfile } from './pages/ProductDetail';
+import { CartProvider } from './context/CartContenxt';
 
 function App() : React.JSX.Element{
   return(
     <BrowserRouter>
-
+    <CartProvider>
     <Routes>
     <Route path='/' element={<Home />}/>
     <Route path="/all" element={<All />}/>
@@ -21,6 +22,7 @@ function App() : React.JSX.Element{
     <Route path='/create-profile'element={<CreateProfile />} />
     <Route path='/Create-product'element={<CreateProduct />}/>
     </Routes>
+    </CartProvider>
 
     
     </BrowserRouter>
