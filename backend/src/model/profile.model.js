@@ -29,5 +29,27 @@ import db from '../config/db.js'
     }
 }
 
+const showCompanyProfile = async (id)=>{
+    try{
+        const query = `SELECT 
+    c.company_name,
+	c.description,
+    c.address,
+    p.id, 
+    p.product_name, 
+    p.product_description,
+    p.product_stock, 
+    p.product_price, 
+    p.product_imagemain
+    FROM company_profiles c
+    INNER JOIN products p ON p.author_id = c.user_id
+    WHERE c.user_id = ${id};`
+        const result = await db.query(query)
+    }catch(error){
+        return `Hubo un Error: ${error}`
+    }
+
+}
+
 export default {createCompanyProfile, createIndividualProfile}
 

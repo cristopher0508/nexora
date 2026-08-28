@@ -26,7 +26,7 @@ export const ModalCart = ({onClose}: CartModalProps):React.ReactNode =>{
                 </div>
                 <div className='product-cart-information'>
                     <h3 className="product_name">{product.Product_name}</h3>
-                    <strong className='product_price'>{product.price}</strong>
+                    <strong className='product_price'>${product.price}</strong>
                     <p className='product_cantidad'>Cantidad: {product.quantity}</p>
                 </div>
             </div>
