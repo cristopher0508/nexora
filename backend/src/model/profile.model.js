@@ -35,6 +35,7 @@ const showCompanyProfile = async (id)=>{
     c.company_name,
 	c.description,
     c.address,
+    c.photo,
     p.id, 
     p.product_name, 
     p.product_description,
@@ -43,13 +44,14 @@ const showCompanyProfile = async (id)=>{
     p.product_imagemain
     FROM company_profiles c
     INNER JOIN products p ON p.author_id = c.user_id
-    WHERE c.user_id = ${id};`
-        const result = await db.query(query)
+    WHERE c.user_id = $1;`
+        const result = await db.query(query, [id])
+        return result.rows
     }catch(error){
         return `Hubo un Error: ${error}`
     }
 
 }
 
-export default {createCompanyProfile, createIndividualProfile}
+export default {createCompanyProfile, createIndividualProfile, showCompanyProfile}
 

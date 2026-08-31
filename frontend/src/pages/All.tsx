@@ -111,9 +111,12 @@ export const All = ():React.ReactNode =>{
                                 className='image-product'  />
                             </div>
                             <div className='information-products'>
-                                <div className='div-img-author'>
-                                    <img src={`http://localhost:3000/uploads/company_images/${product.photo}`} alt="" className='image-author'  />
+                              <div className='div-img-author'>
+                          <Link to={`/cprofile/${product.author_id}`} className='link-profile'> 
+                          <img src={`http://localhost:3000/uploads/company_images/${product.photo}`} alt="" className='image-author'  />
+                           </Link> 
                                 </div>
+                                
                                 <div className='product-information'>
                                     <h3 className='product-name'>{product.product_name}</h3>
                                     <p className='product-description'>{product.product_description}</p>

@@ -2,6 +2,7 @@ import ProfileModel from '../model/profile.model.js'
 
 
 
+
 export const createProfile = async(req, res)=>{
     console.log(req.body)
     console.log(req.file)
@@ -22,4 +23,10 @@ export const createProfile = async(req, res)=>{
         return res.json({message: "Hubo un error"})
     }
     
+}
+
+export const showCompanyProfile = async(req, res)=>{
+    const companyProfile = await ProfileModel.showCompanyProfile(req.params.id)
+    return res.json(companyProfile)
+
 }

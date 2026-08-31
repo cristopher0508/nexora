@@ -1,0 +1,87 @@
+*{
+    margin: 0;
+    padding: 0;
+
+}
+
+.div-profile-contain{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+}
+
+.div-photo-contain{
+    width:100%;
+    height: 500px;
+    overflow: hidden;
+}
+
+.profile_photo{
+    width:  100% ;
+    height: 100%;
+    object-fit: cover;
+}
+
+.div-contain-information-profile{
+    width: 100%;
+    height: 400px;
+    padding: 20px;
+    border-bottom: 1px solid lightgray;
+    display: flex;
+    flex-direction: row;
+    
+    
+
+}
+.container-protector-image{
+    width: 500px;
+    height: 300px;
+    background-color:#ffff;
+   
+    margin-top: -150px;
+    padding: 10px;
+    position: absolute;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.25)
+
+}
+
+.container-product-presentacion{
+    width: 500px;
+    height: 300px;
+    background-color: #fff;
+    border-radius:12px;
+    overflow: hidden;
+    box-sizing: border-box;
+
+}
+
+.product-presentation{
+    width: 100%;
+    height: 100%;
+
+
+}
+
+.contain-information-description{
+    width: 55%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+    margin-left: auto;
+    
+}
+
+.company_name{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 50px;
+}
+
+.company_description{
+    font-size: 35px;
+}
