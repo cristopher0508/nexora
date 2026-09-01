@@ -8,6 +8,7 @@ import { ModalCart } from './ModalCart'
 
 export  const Header = (): React.ReactNode =>{
     const [isCartOpen, setIsCartOpen] = useState(false);
+    const {cart} = useCart()
     return(
         <>
         <header className='header'>
@@ -17,7 +18,10 @@ export  const Header = (): React.ReactNode =>{
             <input type="text" name="" id="" className='header-search'  placeholder='Haz una busqueda....'/>
             </div>
             <Link to="/all"><FontAwesomeIcon icon={faHouse} className='house-icon'/></Link>
+            <div className='container-cart'>
             <FontAwesomeIcon icon={faCartShopping} className='header-icon' onClick={()=>{setIsCartOpen(true)}}/>
+            <strong className='count-cart'>{cart.length}</strong>
+            </div>
             
         </header>
 

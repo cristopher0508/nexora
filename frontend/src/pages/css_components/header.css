@@ -66,3 +66,30 @@
     display: block;
     color: #fff;
 }
+
+.container-cart{
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 9px;
+}
+
+.count-cart{
+    position: absolute;
+    right: 15px;
+    top: 0;
+    margin-top: -1px;
+    width: 18px;
+    height: 18px;
+    border-radius: 100%;
+    color: #fff;
+    background-color: red;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+
+    
+
+}
