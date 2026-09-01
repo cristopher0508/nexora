@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react'
 import { useParams } from 'react-router-dom'
 import Axios from 'axios'
 import { Header } from './pages_components/Header'
+import { Link } from 'react-router-dom'
 import '../css/showprofile.css'
 
 interface ProfileWithProducts{
@@ -53,7 +54,28 @@ export const ShowCompanyProfile = (): React.ReactNode =>{
                 <h3 className='company_name'>{data[0].company_name}</h3>
                 <p className='company_description'>{data[0].description}</p>
             </div>
+
         </div>
+                    <div className='contain-products-company'>
+                {data.map((product)=>{
+                    return(<>
+                    <div className='product-contain'>
+                        <div className='product-photo-contain'>
+                        <Link to={`/product/${product.id}`}><img src={`http://localhost:3000/uploads/products/${product.product_imagemain}`} alt="" className='photo_contain'/></Link>    
+                        </div>
+                        <div className='contain-product-information'>
+                            <h3 className='product_name'>{product.product_name}</h3>
+                            <p className='product_description'>{product.product_description}</p>
+                            <strong className='product_stock'>Quedan: {product.product_stock} cantidades</strong>
+                            <h4 className='product_price'>${product.product_price}</h4>
+                            <button className='button_reservar'>Reservar</button>
+                            <button className='button_comprar'>Comprar</button>
+
+                        </div>
+                    </div>
+                    </>)
+                })}
+            </div>
         
      </div>
      )}
