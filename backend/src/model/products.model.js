@@ -86,5 +86,23 @@ const perfumesSection = async()=>{
     }
 }
 
+const searchProduct = async (product)=>{
+    try{
+        const terminoQuery = `%${product}%`;
+        const query = 'SELECT id, product_name FROM products WHERE product_name ILIKE $1'
+        const result = await db.query(query, [terminoQuery])
+        if(result.rows.length === 0){
+            return `No hay resultados para su busqueda`
+        }
 
-export default {createProduct, getProductToPresentation, interestingPresentation, perfumesSection, allProducts, showProduct}
+        return result.rows;
+
+        
+
+    }catch(error){
+
+    }
+}
+
+
+export default {createProduct, getProductToPresentation, interestingPresentation, perfumesSection, allProducts, showProduct, searchProduct}

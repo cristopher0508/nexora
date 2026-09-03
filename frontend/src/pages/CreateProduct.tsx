@@ -6,6 +6,7 @@ import Gaming from '../assets/Gaming-logo.png'
 import Nike from '../assets/Nike-logo.png'
 import Perfume from '../assets/perfume-logo.png'
 import photoLogo from '../assets/photo-logo.png'
+import { useNavigate } from 'react-router-dom';
 import '../css/createProduct.css'
 
 interface ProductData {
@@ -21,6 +22,7 @@ interface ProductData {
 
 
 export const CreateProduct = (): React.ReactNode=>{
+    const navigate = useNavigate()
     useEffect(()=>{
         const datos: string | null = localStorage.getItem("profile")
         const user = datos ? JSON.parse(datos): null
@@ -113,6 +115,7 @@ export const CreateProduct = (): React.ReactNode=>{
                     headers: {'Content-Type': 'multipart/form-data'}
                 })
                 console.log(response.data)
+                navigate("/all")
 
             }catch(error){
                 console.log(error)

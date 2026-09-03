@@ -21,3 +21,13 @@ export const showProduct = async(req, res)=>{
     }
 
 }
+
+export const searchProduct = async(req, res)=>{
+    try{
+        const {product_name} = req.query
+        const products = await Product.searchProduct(product_name)
+        return res.json(products)
+    }catch(error){
+        return res.json({message: `Hubo un error: ${error}`})
+    }
+}
