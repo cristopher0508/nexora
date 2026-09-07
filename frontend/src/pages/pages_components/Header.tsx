@@ -22,13 +22,9 @@ export  const Header = (): React.ReactNode =>{
     const user = JSON.parse(userStorage)
 
     const handleSearch = async (e: React.ChangeEvent<HTMLInputElement>):Promise<void>=>{ 
-        setBusqueda(e.target?.value)
-        if(busqueda !== ""){
-            setShowResult(true)
-        }
-        else{
-            setShowResult(false)
-        }
+        const valor = e.target.value;
+        setBusqueda(valor)
+        setShowResult(valor !== "")
         const response = await Axios.get(`http://localhost:3000/api/product/search-product`, {
             params: {product_name: busqueda}
         })
