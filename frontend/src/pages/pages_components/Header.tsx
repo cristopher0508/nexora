@@ -25,12 +25,23 @@ export  const Header = (): React.ReactNode =>{
         const valor = e.target.value;
         setBusqueda(valor)
         setShowResult(valor !== "")
-        const response = await Axios.get(`http://localhost:3000/api/product/search-product`, {
-            params: {product_name: busqueda}
-        })
 
+
+        if(valor.trim()===""){
+            setResultados([])
+            return;
+        }
+        try{
+        const response = await Axios.get(`http://localhost:3000/api/product/search-product`, {
+            params: {product_name: valor}
+        })
+        setResultados(Array.isArray(response.data) ? response.data : []);
         console.log(response.data)
-        setResultados(response.data)
+        }catch(error){
+             console.error(error);
+            setResultados([]);
+        }
+        
 
 
     }
