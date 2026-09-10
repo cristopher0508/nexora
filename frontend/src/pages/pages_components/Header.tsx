@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import nexoraLogo from '../assets_components/nexora-logo.png'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCartShopping, faMagnifyingGlass,faHouse, faUpload, faUser } from '@fortawesome/free-solid-svg-icons'
+import { faCartShopping, faMagnifyingGlass,faHouse, faUpload, faUser, faCreditCard } from '@fortawesome/free-solid-svg-icons'
 import { useCart } from '../../context/CartContenxt'
 import { Link } from 'react-router-dom'
 import { ModalCart } from './ModalCart'
@@ -72,6 +72,7 @@ export  const Header = (): React.ReactNode =>{
             <Link to={`/cprofile/${user.user_id}`}>
             <FontAwesomeIcon icon={faUser} className='house-icon'/>
             </Link>
+            <Link to={`/showCard/${user.user_id}`}><FontAwesomeIcon icon={faCreditCard} className='house-icon'/></Link>
             <div className='container-cart'>
             <FontAwesomeIcon icon={faCartShopping} className='header-icon' onClick={()=>{setIsCartOpen(true)}}/>
             <strong className='count-cart'>{cart.length}</strong>

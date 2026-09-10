@@ -9,6 +9,7 @@ import { All } from './pages/All';
 import { ShowProfile } from './pages/ProductDetail';
 import { CartProvider } from './context/CartContenxt';
 import { ShowCompanyProfile } from './pages/ShowCompany';
+import { Card } from './pages/Card';
 
 function App() : React.JSX.Element{
   return(
@@ -23,6 +24,7 @@ function App() : React.JSX.Element{
     <Route path='/create-profile'element={<CreateProfile />} />
     <Route path='/Create-product'element={<CreateProduct />}/>
     <Route path='/cprofile/:id' element={<ShowCompanyProfile />}/>
+    <Route path='/showCard/:user_id' element={<Card />}/>
     </Routes>
     </CartProvider>
 

@@ -5,6 +5,7 @@ import bodyParser from "body-parser";
 import cors from 'cors'
 import AuthRouter from './routes/auth.routes.js'
 import ProductRouter from './routes/product.routes.js'
+import CardRouter from './routes/card.routes.js'
 
 const app = Express()
 
@@ -24,6 +25,7 @@ app.use(Express.urlencoded({extended:true}))
 app.use("/api/auth/", AuthRouter)
 app.use('/uploads', Express.static('uploads'));
 app.use("/api/product/", ProductRouter)
+app.use("/api/card/", CardRouter)
 
 app.listen(3000, ()=>{
     console.log("Server on port 3000")
