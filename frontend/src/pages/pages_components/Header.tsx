@@ -19,7 +19,7 @@ export  const Header = (): React.ReactNode =>{
     const [showResult, setShowResult] = useState<boolean>(false)
     const {cart} = useCart()
     const userStorage: string  = localStorage.getItem("profile") ?? "";
-    const user = JSON.parse(userStorage)
+    const user = userStorage ? JSON.parse(userStorage) : null
 
     const handleSearch = async (e: React.ChangeEvent<HTMLInputElement>):Promise<void>=>{ 
         const valor = e.target.value;
@@ -69,10 +69,10 @@ export  const Header = (): React.ReactNode =>{
             <Link to={`/Create-product/`}>  
             <FontAwesomeIcon icon={faUpload} className='house-icon'/>
             </Link>
-            <Link to={`/cprofile/${user.user_id}`}>
+            <Link to={`/cprofile/${user?.user_id}`}>
             <FontAwesomeIcon icon={faUser} className='house-icon'/>
             </Link>
-            <Link to={`/showCard/${user.user_id}`}><FontAwesomeIcon icon={faCreditCard} className='house-icon'/></Link>
+            <Link to={`/showCard/${user?.user_id}`}><FontAwesomeIcon icon={faCreditCard} className='house-icon'/></Link>
             <div className='container-cart'>
             <FontAwesomeIcon icon={faCartShopping} className='header-icon' onClick={()=>{setIsCartOpen(true)}}/>
             <strong className='count-cart'>{cart.length}</strong>
