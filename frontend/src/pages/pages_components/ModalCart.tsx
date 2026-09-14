@@ -32,6 +32,7 @@ export const ModalCart = ({onClose}: CartModalProps):React.ReactNode =>{
             </div>
             </>)
           })}
+          <button className='button-comprar'>Comprar</button>
           </div>
         </div>
     </div>

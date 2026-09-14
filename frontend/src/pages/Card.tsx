@@ -62,7 +62,8 @@ export const Card = ()=>{
             console.log(response)
             if(response.data == "No se encuentra usuario"){
                 setNoCard(false)
-            }else{
+            }
+            else{
                 setNoCard(true)
             }
 
