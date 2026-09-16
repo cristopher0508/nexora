@@ -8,12 +8,14 @@ import { Home } from './pages/Home';
 import { All } from './pages/All';
 import { ShowProfile } from './pages/ProductDetail';
 import { CartProvider } from './context/CartContenxt';
+import { CardProvider } from './context/CardContext';
 import { ShowCompanyProfile } from './pages/ShowCompany';
 import { Card } from './pages/Card';
 
 function App() : React.JSX.Element{
   return(
     <BrowserRouter>
+    <CardProvider>
     <CartProvider>
     <Routes>
     <Route path='/' element={<Home />}/>
@@ -27,6 +29,7 @@ function App() : React.JSX.Element{
     <Route path='/showCard/:user_id' element={<Card />}/>
     </Routes>
     </CartProvider>
+    </CardProvider>
 
     
     </BrowserRouter>

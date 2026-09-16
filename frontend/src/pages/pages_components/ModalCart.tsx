@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {  useCart } from '../../context/CartContenxt';
 import '../css_components/modalcart.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -7,7 +7,22 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
 interface CartModalProps {
     onClose: () => void
 }
+
+interface OrderItems{
+    product_id: number,
+    product_author_id:number,
+    product_quantity:number,
+    product_subtotal:number
+}
+
+interface OrderProduct {
+    buyer_id: number,
+    total: number,
+    items : OrderItems[]
+
+}
 export const ModalCart = ({onClose}: CartModalProps):React.ReactNode =>{
+     const [data, setData] = useState<OrderProduct[]>([])
      const {cart} = useCart()
     return(<>
     <div className='modal-content'>

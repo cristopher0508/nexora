@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react';
 import Axios from 'axios';
 import { useParams } from 'react-router-dom';
 import { Header } from './pages_components/Header';
+import { useCard } from '../context/CardContext';
 import CardLogo from '../assets/nexoroLogoCard.png';
 import '../css/card.css'
 interface CardForm {
@@ -25,6 +26,8 @@ interface dataCard {
 export const Card = ()=>{
     const [noCard, setNoCard] = useState<boolean>(false)
     const [dataCard, setDataCard] = useState<dataCard>()
+    const {card, addToCard} = useCard()
+
        const {user_id} = useParams()
        
     const [data, setData] = useState<CardForm>({
@@ -59,6 +62,8 @@ export const Card = ()=>{
         const fetchCard = async():Promise<void>=>{
             const response = await Axios.get(`http://localhost:3000/api/card/showCard/${user_id}`)
             setDataCard(response.data)
+            addToCard(response.data)
+            console.log(card)
             console.log(response)
             if(response.data == "No se encuentra usuario"){
                 setNoCard(false)
