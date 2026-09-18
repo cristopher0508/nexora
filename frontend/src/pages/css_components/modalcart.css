@@ -88,3 +88,23 @@
     font-size: 15px;
     cursor: pointer;
 }
+
+.toast{
+    width: 90%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #3DC480;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: #ffffff;
+}
+
+.toast-success{
+    background-color: #3DC480;
+}
+
+.toast-error{
+    background-color: #ef4444;
+}

@@ -5,7 +5,8 @@ export interface Product {
     Product_name:string,
     product_photo: string,
     price: number,
-    quantity: number
+    quantity: number,
+    author_id: number
 }
 
 type CartContexType = {

@@ -68,7 +68,8 @@ export const All = ():React.ReactNode =>{
             Product_name: product.product_name,
             product_photo: product.product_imagemain,
             price: Number(product.product_price),
-            quantity: 1
+            quantity: 1,
+            author_id: product.author_id
         }
         addToCart(ProductAdded)
         console.log(cart.length)

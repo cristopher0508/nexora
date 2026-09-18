@@ -46,7 +46,7 @@ export const CardProvider = ({children}: CardProviderProps)=>{
 
 
      useEffect(() => {
-        localStorage.setItem("cart", JSON.stringify(card));
+        localStorage.setItem("card", JSON.stringify(card));
       }, [card]);
 
       const addToCard = (card:dataCard):void=>{

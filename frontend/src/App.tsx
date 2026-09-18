@@ -15,8 +15,8 @@ import { Card } from './pages/Card';
 function App() : React.JSX.Element{
   return(
     <BrowserRouter>
-    <CardProvider>
     <CartProvider>
+    <CardProvider>
     <Routes>
     <Route path='/' element={<Home />}/>
     <Route path="/all" element={<All />}/>
@@ -28,8 +28,9 @@ function App() : React.JSX.Element{
     <Route path='/cprofile/:id' element={<ShowCompanyProfile />}/>
     <Route path='/showCard/:user_id' element={<Card />}/>
     </Routes>
-    </CartProvider>
     </CardProvider>
+    </CartProvider>
+    
 
     
     </BrowserRouter>
