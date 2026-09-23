@@ -20,8 +20,6 @@ const createOrders = async(buyer_id, total, items)=>{
             const updateQuantity = await db.query(queryUpdateQuantity, [item.product_quantity, item.product_id])
         }
 
-
-
         const authorCard = `SELECT card_id, author_id, card_balance FROM nexora_cards WHERE author_id = $1`
         const queryCardAuthor = await db.query(authorCard, [buyer_id])
         const updateCard = `UPDATE nexora_cards SET card_balance = card_balance - $1 WHERE card_id = $2`
@@ -35,4 +33,16 @@ const createOrders = async(buyer_id, total, items)=>{
     }
 }
 
-export default {createOrders}
+const bringOrders = async(buyer_id)=>{
+    try{
+        const query = `SELECT * FROM orders WHERE buyer_id = $1`;
+        const result = await db.query(query, [buyer_id])
+        return result.rows
+
+    }catch(error){
+        return `Hubo un error: ${error}`
+    }
+
+}
+
+export default {createOrders, bringOrders}

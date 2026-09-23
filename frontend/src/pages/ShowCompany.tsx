@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import Axios from 'axios'
 import { Header } from './pages_components/Header'
 import { Link } from 'react-router-dom'
+import { type OrderItems } from './pages_components/ModalCart'
 import '../css/showprofile.css'
 
 interface ProfileWithProducts{
@@ -18,9 +19,18 @@ interface ProfileWithProducts{
     product_stock: number
 }
 
+interface dataOrders{
+    buyer_id: number,
+    created_at:string,
+    id:number,
+    items_snapshot: OrderItems[],
+    total: string,
+    updated_at:string
+}
 
 export const ShowCompanyProfile = (): React.ReactNode =>{
     const [data, setData]  = useState<ProfileWithProducts[]>([])
+    const [ordersData, setOrdersData] = useState<dataOrders[]>([])
     const {id} = useParams()
     useEffect(()=>{
         const fetchProfile = async ():Promise<void>=>{
@@ -30,8 +40,15 @@ export const ShowCompanyProfile = (): React.ReactNode =>{
             setData(response.data)
 
         }
+        const bringOrders = async ():Promise<void>=>{
+            const response = await Axios.get(`http://localhost:3000/api/orders/showOrders/${id}`)
+            setOrdersData(response.data)
+            console.log(response)
+
+        }
 
         fetchProfile()
+        bringOrders()
     }, [])
     return (<>
      <Header />
@@ -56,7 +73,8 @@ export const ShowCompanyProfile = (): React.ReactNode =>{
             </div>
 
         </div>
-                    <div className='contain-products-company'>
+                <div className='contain-products-company'>
+                <div className='contain-products-profileCompany'>
                 {data.map((product)=>{
                     return(<>
                     <div className='product-contain'>
@@ -75,6 +93,27 @@ export const ShowCompanyProfile = (): React.ReactNode =>{
                     </div>
                     </>)
                 })}
+                </div>
+
+                <div className='contain-orders'>
+                    <h3 className='title-orders'>Tus Compras</h3>
+                    <div className='content-products-orders'>
+                    {ordersData.map((order)=>{
+                        return(
+                            order.items_snapshot.map((product)=>{
+                                return(
+                                    <div className='content-order-product'>
+                                        <div className='order-div-img'>
+                                            <img src={`http://localhost:3000/uploads/products/${product.product_photo}`} alt=""  className='order-img'/>
+                                        </div>
+                                    </div>
+                                )
+                            })
+                        )
+                                     
+                    })}
+                    </div>
+                </div>
             </div>
         
      </div>

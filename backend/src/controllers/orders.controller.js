@@ -12,3 +12,14 @@ export const createOrders = async(req, res)=>{
         return res.json({message: `Hubo un error: ${error}`})
     }
 }
+
+export const bringOrders = async(req, res)=>{
+    try{
+        const {buyer_id} = req.params
+        const result = await ordersModel.bringOrders(buyer_id)
+        res.status(200).json(result)
+
+    }catch(error){
+        return res.json({message: `Hubo un error : ${error}`})
+    }
+}

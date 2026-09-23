@@ -11,8 +11,9 @@ interface CartModalProps {
     onClose: () => void
 }
 
-interface OrderItems{
+export interface OrderItems{
     product_id: number,
+    product_photo:string,
     product_author_id:number,
     product_quantity:number,
     product_unit_price: number
@@ -59,6 +60,7 @@ export const ModalCart = ({onClose}: CartModalProps):React.ReactNode =>{
 
          const items : OrderItems[] = arrayProduct.map((product)=>({
             product_id: product.id,
+            product_photo: product.product_photo,
             product_author_id: product.author_id,
             product_quantity: product.quantity,
             product_unit_price: product.price,
